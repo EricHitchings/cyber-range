@@ -1,0 +1,10 @@
+# Copy to vars.yml (git-ignored) and set real values.
+# Confirm NIC names on the host with: ip -br link
+
+nic_mgmt: nic0
+nic_soc_wan: nic1
+nic_cust_wan: nic2
+
+# Management address of the Proxmox host on the home LAN, in CIDR form.
+mgmt_address: 192.168.68.50/24
+mgmt_gateway: 192.168.68.1

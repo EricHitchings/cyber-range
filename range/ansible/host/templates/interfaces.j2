@@ -1,0 +1,54 @@
+# Managed by Ansible (range/ansible/host). Manual edits will be overwritten.
+
+auto lo
+iface lo inet loopback
+
+iface {{ nic_mgmt }} inet manual
+iface {{ nic_soc_wan }} inet manual
+iface {{ nic_cust_wan }} inet manual
+
+# vmbr0: management / out-of-band (home LAN)
+auto vmbr0
+iface vmbr0 inet static
+    address {{ mgmt_address }}
+    gateway {{ mgmt_gateway }}
+    bridge-ports {{ nic_mgmt }}
+    bridge-stp off
+    bridge-fd 0
+
+# vmbr1: SOC firewall WAN uplink
+auto vmbr1
+iface vmbr1 inet manual
+    bridge-ports {{ nic_soc_wan }}
+    bridge-stp off
+    bridge-fd 0
+
+# vmbr2: customer firewall WAN uplink
+auto vmbr2
+iface vmbr2 inet manual
+    bridge-ports {{ nic_cust_wan }}
+    bridge-stp off
+    bridge-fd 0
+
+# vmbr10: SOC LAN 172.16.0.0/16 (internal only)
+auto vmbr10
+iface vmbr10 inet manual
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+
+# vmbr20: customer LAN 10.0.0.0/8 (internal only)
+auto vmbr20
+iface vmbr20 inet manual
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+
+# vmbr30: transit between the two firewalls 192.168.100.0/30 (internal only)
+auto vmbr30
+iface vmbr30 inet manual
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+
+source /etc/network/interfaces.d/*

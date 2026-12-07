@@ -1,0 +1,50 @@
+# --- secrets and local config (never commit) ---
+*.lic
+*.pem
+*.key
+*.pfx
+*.p12
+.env
+.env.*
+!.env.example
+*vault_pass*
+secrets/
+**/vars.yml
+!**/vars.example.yml
+
+# --- OpenTofu / Terraform ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# --- Packer ---
+packer_cache/
+*.pkrvars.hcl
+!*.pkrvars.hcl.example
+
+# --- Ansible ---
+*.retry
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# --- editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- big binaries ---
+*.iso
+*.qcow2
+*.img
+*.pcap
