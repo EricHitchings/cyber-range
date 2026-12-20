@@ -4,18 +4,18 @@
 
 | NIC | Bridge | Purpose |
 |---|---|---|
-| nic0 | vmbr0 | Management / out-of-band (home LAN, 192.168.68.0/24) |
+| nic0 | vmbr0 | Management / out-of-band (home LAN, 192.168.68.0/22) |
 | nic1 | vmbr1 | SOC firewall WAN uplink |
 | nic2 | vmbr2 | Customer firewall WAN uplink |
 | nic3 | none | Spare |
 
 NIC names confirmed on the host with `ip -br link` (Proxmox 9 names them `nicN`).
-Only vmbr0 exists today; the other bridges are created by the bridges playbook.
+All bridges are managed by the bridges playbook (range/ansible/host/bridges.yml). Edit the template not the host.
 
 Three server NICs and the iLO port are cabled to a TP-Link TL-SG108E smart
 switch (VLAN-capable), which uplinks to the home router.
 
-## Home LAN addresses (192.168.68.0/24, gateway 192.168.68.1)
+## Home LAN addresses (192.168.68.0/22, gateway 192.168.68.1)
 
 | Device | Address |
 |---|---|
