@@ -9,7 +9,7 @@ Everything after that is depth.
 - [x] NVMe fast pool created and added to Proxmox
 - [x] Proxmox updated on the no-subscription repo (kernel 7.0.14-32-pve)
 - [x] Host access locked down: named admin with 2FA, SSH keys only, root as break-glass
-- [ ] Host bridges applied by Ansible (first playbook, written by hand)
+- [x] Host bridges applied by Ansible (first playbook, written by hand)
 - [ ] Packer templates: Debian base, OPNsense
 - [ ] OpenTofu: both firewalls up, transit routing verified
 - [ ] First Python tool: `rangectl status` (talks to the Proxmox API)
