@@ -1,0 +1,21 @@
+---
+- name: playbook to build bridges
+  hosts: cyberrange
+  become: true
+  vars_files:
+    - vars.yml
+
+  tasks:
+    - name: render /etc/network/interfaces
+      ansible.builtin.template:
+        src: templates/interfaces.j2
+        dest: /etc/network/interfaces
+        owner: root
+        group: root
+        mode: "644"
+        backup: true
+      notify: reloading interfaces
+
+  handlers:
+    - name: reloading interfaces
+      ansible.builtin.command: ifreload -a
